@@ -4,7 +4,7 @@ import pandas as pd
 df = pd.read_csv("auth.log.csv")
  
 # Filtra solo eventi falliti
-failed = df[df['message'] == 'Failed']
+failed = df[df['message'].str.contains('Failed')]
  
 # Raggruppa per IP
 by_ip = failed.groupby('src_ip').size()
